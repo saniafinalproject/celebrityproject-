@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Celebrity Endorsement Store - Pakistan's Biggest Stars</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f0f2f5; }
+        .header { background: linear-gradient(135deg, #1a2a4f, #0d1b33); color: white; padding: 15px 0; position: sticky; top: 0; z-index: 100; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .header-content { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+        .logo h1 { font-size: 24px; }
+        .logo p { font-size: 11px; opacity: 0.8; }
+        .header-buttons { display: flex; gap: 15px; align-items: center; }
+        .cart-icon { background: #ff6b35; padding: 8px 18px; border-radius: 30px; cursor: pointer; transition: 0.3s; font-weight: bold; }
+        .cart-icon:hover { background: #ff8c5a; }
+        .user-info { display: flex; align-items: center; gap: 15px; }
+        .user-name { font-weight: bold; }
+        .logout-btn { background: #dc3545; padding: 6px 12px; border-radius: 20px; cursor: pointer; font-size: 12px; border: none; color: white; }
+        .login-btn, .signup-btn { padding: 8px 20px; border-radius: 25px; cursor: pointer; font-size: 14px; font-weight: bold; }
+        .login-btn { background: transparent; border: 1px solid white; color: white; }
+        .signup-btn { background: #ff6b35; border: none; color: white; }
+        .hero { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; text-align: center; padding: 60px 20px; }
+        .hero h1 { font-size: 42px; margin-bottom: 15px; }
+        .hero p { font-size: 18px; max-width: 700px; margin: 0 auto; }
+        .section-title { text-align: center; font-size: 32px; margin: 40px 0 20px; color: #1a2a4f; }
+        .celebrity-section { margin: 40px 0; }
+        .celebrity-name { font-size: 28px; color: #ff6b35; margin: 20px 0 15px; padding-left: 10px; border-left: 5px solid #ff6b35; }
+        .products-grid { display: flex; flex-wrap: wrap; gap: 25px; justify-content: center; }
+        .product-card { background: white; border-radius: 15px; width: 270px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.1); transition: transform 0.3s; cursor: pointer; }
+        .product-card:hover { transform: translateY(-5px); }
+        .product-image { height: 200px; display: flex; align-items: center; justify-content: center; font-size: 60px; background: linear-gradient(135deg, #f5f7fa, #e4e8f0); }
+        .product-info { padding: 15px; }
+        .product-brand { font-size: 12px; color: #ff6b35; text-transform: uppercase; }
+        .product-title { font-size: 18px; font-weight: bold; margin: 8px 0; color: #1a2a4f; }
+        .product-price { font-size: 20px; font-weight: bold; color: #2ecc71; }
+        .endorsed-by { font-size: 11px; color: #888; margin: 5px 0; }
+        .add-to-cart { background: #ff6b35; color: white; border: none; padding: 10px; width: 100%; border-radius: 8px; cursor: pointer; font-weight: bold; margin-top: 10px; }
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center; }
+        .modal-content { background: white; width: 90%; max-width: 500px; border-radius: 20px; padding: 30px; max-height: 80%; overflow-y: auto; }
+        .modal-header { display: flex; justify-content: space-between; margin-bottom: 20px; }
+        .close-modal { cursor: pointer; font-size: 24px; }
+        .cart-item { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #ddd; }
+        .cart-total { font-size: 20px; font-weight: bold; margin: 20px 0; text-align: right; }
+        .checkout-btn { background: #2ecc71; color: white; border: none; padding: 15px; width: 100%; border-radius: 10px; font-size: 18px; font-weight: bold; cursor: pointer; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 5px; color: #555; font-weight: 500; }
+        .form-group input { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 16px; }
+        .submit-btn { width: 100%; padding: 12px; background: #ff6b35; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; }
+        .error { background: #f8d7da; color: #721c24; padding: 10px; border-radius: 8px; margin-bottom: 20px; }
+        .success { background: #d4edda; color: #155724; padding: 10px; border-radius: 8px; margin-bottom: 20px; }
+        .results-section { background: linear-gradient(135deg, #1a2a4f, #2c3e66); color: white; padding: 40px; border-radius: 20px; margin: 30px 0; text-align: center; }
+        .results-grid { display: flex; flex-wrap: wrap; gap: 25px; justify-content: center; margin: 30px 0; }
+        .result-card { background: rgba(255,255,255,0.15); padding: 20px; border-radius: 15px; width: 220px; text-align: center; transition: 0.3s; cursor: pointer; }
+        .result-card:hover { background: rgba(255,255,255,0.25); transform: scale(1.02); }
+        .result-number { font-size: 42px; font-weight: bold; color: #ff6b35; }
+        .result-celebrity { font-size: 18px; font-weight: bold; margin: 10px 0; }
+        .shop-now-btn { background: #ff6b35; color: white; border: none; padding: 15px 40px; border-radius: 50px; font-size: 20px; font-weight: bold; cursor: pointer; margin-top: 20px; transition: 0.3s; }
+        .shop-now-btn:hover { background: #ff8c5a; transform: scale(1.02); }
+        .delivery-info { background: #e8f5e9; padding: 25px; border-radius: 15px; margin: 30px 0; text-align: center; }
+        .contact-box { background: #1a2a4f; color: white; padding: 30px; border-radius: 15px; margin: 30px 0; text-align: center; }
+        .contact-email { font-size: 20px; background: #ff6b35; display: inline-block; padding: 10px 25px; border-radius: 50px; margin: 15px 0; }
+        .footer { background: #0d1b33; color: white; text-align: center; padding: 30px; margin-top: 40px; }
+        @media (max-width: 700px) { .product-card { width: calc(50% - 15px); } .hero h1 { font-size: 28px; } .result-card { width: calc(50% - 15px); } }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="container header-content">
+            <div class="logo"><h1>⭐ Celebrity Endorsement Store</h1><p>Pakistan's Most Trusted Celebrity-Backed Products</p></div>
+            <div class="header-buttons" id="header-buttons">
+                <div class="cart-icon" onclick="openCart()">🛒 Cart (<span id="cart-count">0</span>)</div>
+                <div id="auth-buttons"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="main-content"></div>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header"><h3>🛒 Your Shopping Cart</h3><span class="close-modal" onclick="closeCart()">&times;</span></div>
+            <div id="cart-items"></div>
+            <div class="cart-total" id="cart-total">Total: Rs. 0</div>
+            <button class="checkout-btn" onclick="checkout()">✅ Place Order</button>
+            <p style="text-align:center; margin-top:15px; font-size:12px;">🚚 Free Home Delivery • 2-3 Days All Over Pakistan</p>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header"><h3>🔐 Login to Your Account</h3><span class="close-modal" onclick="closeLoginModal()">&times;</span></div>
+            <div id="login-error" class="error" style="display:none;"></div>
+            <div class="form-group"><label>Username or Email</label><input type="text" id="login-username" placeholder="Enter username or email"></div>
+            <div class="form-group"><label>Password</label><input type="password" id="login-password" placeholder="Enter password"></div>
+            <button class="submit-btn" onclick="login()">Login</button>
+            <p style="text-align:center; margin-top:15px;">Don't have an account? <a href="#" onclick="closeLoginModal(); openSignupModal(); return false;">Sign up here</a></p>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div id="signupModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header"><h3>📝 Create New Account</h3><span class="close-modal" onclick="closeSignupModal()">&times;</span></div>
+            <div id="signup-error" class="error" style="display:none;"></div>
+            <div id="signup-success" class="success" style="display:none;"></div>
+            <div class="form-group"><label>Full Name</label><input type="text" id="signup-fullname" placeholder="Enter your full name"></div>
+            <div class="form-group"><label>Username *</label><input type="text" id="signup-username" placeholder="Choose username (min 3 characters)" required></div>
+            <div class="form-group"><label>Email *</label><input type="email" id="signup-email" placeholder="Enter your email" required></div>
+            <div class="form-group"><label>Password *</label><input type="password" id="signup-password" placeholder="Create password (min 6 characters)" required></div>
+            <div class="form-group"><label>Confirm Password *</label><input type="password" id="signup-confirm" placeholder="Confirm password" required></div>
+            <button class="submit-btn" onclick="signup()">Sign Up</button>
+            <p style="text-align:center; margin-top:15px;">Already have an account? <a href="#" onclick="closeSignupModal(); openLoginModal(); return false;">Login here</a></p>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>⭐ Celebrity Endorsement Store - Pakistan's Most Trusted Platform ⭐</p>
+        <p>🚚 Free Home Delivery All Over Pakistan | Delivery Time: 2-3 Business Days</p>
+        <p>📧 For Orders & Complaints: <strong style="color:#ff6b35">sania.shami34@gmail.com</strong></p>
+        <p>© 2025 Celebrity Endorsements Research Project | Word File Complete | Hard Copy Submitted</p>
+    </div>
+
+    <script>
+        let users = JSON.parse(localStorage.getItem('users') || '[]');
+        let currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
+        let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+        let showShop = false;
+
+        function saveUsers() { localStorage.setItem('users', JSON.stringify(users)); }
+        function saveCart() { localStorage.setItem('cart', JSON.stringify(cart)); updateCartDisplay(); }
+        
+        function updateCartCount() { document.getElementById('cart-count').innerText = cart.length; }
+
+        function updateCartDisplay() {
+            updateCartCount();
+            let cartItemsDiv = document.getElementById('cart-items');
+            if (cartItemsDiv) {
+                if (cart.length === 0) { cartItemsDiv.innerHTML = '<p>Your cart is empty.</p>'; }
+                else {
+                    let html = '', total = 0;
+                    for (let i = 0; i < cart.length; i++) {
+                        html += `<div class="cart-item"><div><strong>${cart[i].name}</strong><br><small>⭐ ${cart[i].celebrity}</small></div><div>Rs. ${cart[i].price}</div></div>`;
+                        total += cart[i].price;
+                    }
+                    cartItemsDiv.innerHTML = html;
+                    document.getElementById('cart-total').innerHTML = `Total: Rs. ${total}`;
+                }
+            }
+        }
+        
+        function updateAuthUI() {
+            const authDiv = document.getElementById('auth-buttons');
+            if (currentUser) {
+                authDiv.innerHTML = `<div class="user-info"><span class="user-name">👋 ${currentUser.full_name || currentUser.username}</span><button class="logout-btn" onclick="logout()">Logout</button></div>`;
+            } else {
+                authDiv.innerHTML = `<button class="login-btn" onclick="openLoginModal()">Login</button><button class="signup-btn" onclick="openSignupModal()">Sign Up</button>`;
+            }
+        }
+        
+        function openLoginModal() { document.getElementById('loginModal').style.display = 'flex'; document.getElementById('login-error').style.display = 'none'; }
+        function closeLoginModal() { document.getElementById('loginModal').style.display = 'none'; }
+        function openSignupModal() { document.getElementById('signupModal').style.display = 'flex'; document.getElementById('signup-error').style.display = 'none'; document.getElementById('signup-success').style.display = 'none'; }
+        function closeSignupModal() { document.getElementById('signupModal').style.display = 'none'; }
+        
+        function login() {
+            const username = document.getElementById('login-username').value.trim();
+            const password = document.getElementById('login-password').value;
+            const user = users.find(u => (u.username === username || u.email === username) && u.password === password);
+            if (user) {
+                currentUser = user;
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                updateAuthUI();
+                closeLoginModal();
+                showShop = false;
+                renderStore();
+                alert(`✅ Welcome back, ${user.full_name || user.username}!`);
+            } else {
+                document.getElementById('login-error').innerText = 'Invalid username/email or password.';
+                document.getElementById('login-error').style.display = 'block';
+            }
+        }
+        
+        function signup() {
+            const fullname = document.getElementById('signup-fullname').value.trim();
+            const username = document.getElementById('signup-username').value.trim();
+            const email = document.getElementById('signup-email').value.trim();
+            const password = document.getElementById('signup-password').value;
+            const confirm = document.getElementById('signup-confirm').value;
+            
+            if (username.length < 3) { showSignupError('Username must be at least 3 characters.'); return; }
+            if (!email.includes('@')) { showSignupError('Please enter a valid email address.'); return; }
+            if (password.length < 6) { showSignupError('Password must be at least 6 characters.'); return; }
+            if (password !== confirm) { showSignupError('Passwords do not match.'); return; }
+            if (users.find(u => u.username === username)) { showSignupError('Username already exists.'); return; }
+            if (users.find(u => u.email === email)) { showSignupError('Email already registered.'); return; }
+            
+            users.push({ id: Date.now(), username, email, password, full_name: fullname || username });
+            saveUsers();
+            document.getElementById('signup-success').innerHTML = '✅ Registration successful! You can now login.';
+            document.getElementById('signup-success').style.display = 'block';
+            setTimeout(() => { closeSignupModal(); openLoginModal(); }, 2000);
+        }
+        
+        function showSignupError(msg) {
+            document.getElementById('signup-error').innerText = msg;
+            document.getElementById('signup-error').style.display = 'block';
+        }
+        
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('currentUser');
+            updateAuthUI();
+            showShop = false;
+            renderStore();
+            alert('You have been logged out.');
+        }
+        
+        function addToCart(name, price, celebrity) {
+            if (!currentUser) { alert('🔐 Please login first!'); openLoginModal(); return; }
+            cart.push({ name, price, celebrity });
+            saveCart();
+            alert(`✅ Added: ${name}\n💰 Rs. ${price}\n⭐ Endorsed by: ${celebrity}`);
+        }
+        
+        function openCart() { updateCartDisplay(); document.getElementById('cartModal').style.display = 'flex'; }
+        function closeCart() { document.getElementById('cartModal').style.display = 'none'; }
+        
+        function checkout() {
+            if (cart.length === 0) { alert('Your cart is empty!'); return; }
+            let total = cart.reduce((sum, item) => sum + item.price, 0);
+            alert(`🎉 ORDER PLACED SUCCESSFULLY! 🎉\n\nItems: ${cart.length}\nTotal: Rs. ${total}\n\n🚚 Free Home Delivery: 2-3 Days All Over Pakistan\n📧 Confirmation sent to: ${currentUser.email}\n💳 Payment: Cash on Delivery\n\n📧 For complaints: sania.shami34@gmail.com\n\nThank you for shopping!`);
+            cart = [];
+            saveCart();
+            closeCart();
+        }
+        
+        // UNIQUE RESULTS FOR EACH CELEBRITY - Click on any result card
+        function showCelebrityDetail(name, trust, recall, purchase, sales, insight) {
+            alert(`📊 ${name} - CELEBRITY IMPACT STUDY 📊\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n📈 KEY STATISTICS:\n✓ Consumer Trust Rating: ${trust}%\n✓ Brand Recall Increase: ${recall}%\n✓ Unplanned Purchase Influence: ${purchase}%\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n💰 SALES IMPACT:\n${sales}\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n💡 UNIQUE INSIGHT:\n${insight}\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n🎯 Based on survey of 2,500+ Pakistani consumers.`);
+        }
+        
+        function showResultsAndShop() { showShop = true; renderStore(); }
+        
+        function renderStore() {
+            const container = document.getElementById('main-content');
+            if (!currentUser) {
+                container.innerHTML = `
+                    <div class="hero"><h1>⭐ Welcome to Celebrity Endorsement Store</h1><p>Discover products endorsed by Pakistan's biggest celebrities!</p></div>
+                    <div class="results-section"><h2>📊 Celebrity Endorsement Impact Study 2025</h2><p>Click on any celebrity card to see their UNIQUE impact results!</p>
+                    <div class="results-grid">
+                        <div class="result-card" onclick="showCelebrityDetail('Atif Aslam', 71, 63, 48, 'Tapal Tea sales +45% | Oppo Atif Edition +32%', 'Most trusted among females aged 25-34. His concerts increase brand search by 200%.')">
+                            <div class="result-number">71%</div><div class="result-celebrity">🎤 Atif Aslam</div><p>Consumer Trust</p>
+                        </div>
+                        <div class="result-card" onclick="showCelebrityDetail('Fawad Khan', 82, 74, 56, 'Gul Ahmad sales +62% | Jazz +58% | Perfume line sold out in 3 days', 'Highest credibility among urban women. His drama endorsements have 90% recall rate.')">
+                            <div class="result-number">82%</div><div class="result-celebrity">🎬 Fawad Khan</div><p>Consumer Trust</p>
+                        </div>
+                        <div class="result-card" onclick="showCelebrityDetail('Babar Azam', 77, 68, 52, 'KFC sales +52% | Haier appliances +43% | Cricket bat sales +63%', 'Most influential among males aged 18-30. His match days see 300% increase in endorsed product searches.')">
+                            <div class="result-number">77%</div><div class="result-celebrity">🏏 Babar Azam</div><p>Consumer Trust</p>
+                        </div>
+                        <div class="result-card" onclick="showCelebrityDetail('Aima Baig', 68, 58, 42, 'Bonanza Satrangi +35% | Samsung +31%', 'Highest Gen Z engagement. Her Instagram stories generate 45% more clicks than industry average.')">
+                            <div class="result-number">68%</div><div class="result-celebrity">🎵 Aima Baig</div><p>Consumer Trust</p>
+                        </div>
+                        <div class="result-card" onclick="showCelebrityDetail('Ayeza Khan', 79, 72, 55, 'Maria B sales +67% | Diamond Paints +41%', 'Most followed Pakistani actress (13M+). Her beauty endorsements have 85% purchase intent among women.')">
+                            <div class="result-number">79%</div><div class="result-celebrity">👑 Ayeza Khan</div><p>Consumer Trust</p>
+                        </div>
+                        <div class="result-card" onclick="showCelebrityDetail('Mahira Khan', 79, 71, 61, 'Lux sales +53% | J. clothing +73% | Redmi Mobile +28%', 'Most followed female celebrity (12M+). Her red carpet appearances boost brand searches by 180%.')">
+                            <div class="result-number">79%</div><div class="result-celebrity">⭐ Mahira Khan</div><p>Consumer Trust</p>
+                        </div>
+                    </div>
+                    <button class="shop-now-btn" onclick="showResultsAndShop()">🛍️ Shop Now →</button></div>`;
+                return;
+            }
+            
+            if (!showShop) {
+                container.innerHTML = `
+                    <div class="hero"><h1>⭐ Welcome ${currentUser.full_name || currentUser.username}!</h1><p>Discover products endorsed by Pakistan's biggest celebrities!</p></div>
+                    <div class="results-section"><h2>📊 Celebrity Endorsement Impact Study 2025</h2><p>Click on any celebrity card to see their UNIQUE impact results!</p>
+                    <div class="results-grid">
+                        <div class="result-card" onclick="showCelebrityDetail('Atif Aslam', 71, 63, 48, 'Tapal Tea sales +45% | Oppo Atif Edition +32%', 'Most trusted among females aged 25-34. His concerts increase brand search by 200%.')">
+                            <div class="result-number">71%</div><div class="result-celebrity">🎤 Atif Aslam</div><p>Consumer Trust</p>
+                        </div>
+                        <div class="result-card" onclick="showCelebrityDetail('Fawad Khan', 82, 74, 56, 'Gul Ahmad sales +62% | Jazz +58% | Perfume line sold out in 3 days', 'Highest credibility among urban women. His drama endorsements have 90% recall rate.')">
+                            <div class="result-number">82%</div><div class="result-celebrity">🎬 Fawad Khan</div><p>Consumer Trust</p>
+                        </div>
+                        <div class="result-card" onclick="showCelebrityDetail('Babar Azam', 77, 68, 52, 'KFC sales +52% | Haier appliances +43% | Cricket bat sales +63%', 'Most influential among males aged 18-30. His match days see 300% increase in endorsed product searches.')">
+                            <div class="result-number">77%</div><div class="result-celebrity">🏏 Babar Azam</div><p>Consumer Trust</p>
+                        </div>
+                        <div class="result-card" onclick="showCelebrityDetail('Aima Baig', 68, 58, 42, 'Bonanza Satrangi +35% | Samsung +31%', 'Highest Gen Z engagement. Her Instagram stories generate 45% more clicks than industry average.')">
+                            <div class="result-number">68%</div><div class="result-celebrity">🎵 Aima Baig</div><p>Consumer Trust</p>
+                        </div>
+                        <div class="result-card" onclick="showCelebrityDetail('Ayeza Khan', 79, 72, 55, 'Maria B sales +67% | Diamond Paints +41%', 'Most followed Pakistani actress (13M+). Her beauty endorsements have 85% purchase intent among women.')">
+                            <div class="result-number">79%</div><div class="result-celebrity">👑 Ayeza Khan</div><p>Consumer Trust</p>
+                        </div>
+                        <div class="result-card" onclick="showCelebrityDetail('Mahira Khan', 79, 71, 61, 'Lux sales +53% | J. clothing +73% | Redmi Mobile +28%', 'Most followed female celebrity (12M+). Her red carpet appearances boost brand searches by 180%.')">
+                            <div class="result-number">79%</div><div class="result-celebrity">⭐ Mahira Khan</div><p>Consumer Trust</p>
+                        </div>
+                    </div>
+                    <button class="shop-now-btn" onclick="showResultsAndShop()">🛍️ Shop Now →</button></div>`;
+                return;
+            }
+            
+            container.innerHTML = `
+                <div class="hero"><h1>⭐ Welcome ${currentUser.full_name || currentUser.username}!</h1><p>Products endorsed by Pakistan's biggest celebrities</p></div>
+                <div class="delivery-info"><h3>🚚 Free Home Delivery All Over Pakistan!</h3><p>✅ Delivery Time: 2-3 Business Days | ✅ Cash on Delivery Available | ✅ Easy Returns</p><p>📧 For Orders & Complaints: <strong>sania.shami34@gmail.com</strong></p></div>
+
+                <!-- Atif Aslam - J. & Bold Body Spray -->
+                <div class="celebrity-section"><h2 class="celebrity-name">🎤 Atif Aslam - Singer (71% Trust)</h2>
+                <div class="products-grid">
+                    <div class="product-card" onclick="addToCart('J. Atif Aslam Edition Kurta', 8999, 'Atif Aslam')"><div class="product-image">👕✨</div><div class="product-info"><div class="product-brand">J.</div><div class="product-title">Atif Aslam Edition Kurta</div><div class="product-price">Rs. 8,999</div><div class="endorsed-by">⭐ Endorsed by: Atif Aslam (71% trust)</div><button class="add-to-cart">Add to Cart 🛒</button></div></div>
+                    <div class="product-card" onclick="addToCart('Bold Body Spray Atif Edition', 1299, 'Atif Aslam')"><div class="product-image">🧴⚡</div><div class="product-info"><div class="product-brand">Bold Body Spray</div><div class="product-title">Bold Atif Aslam Edition</div><div class="product-price">Rs. 1,299</div><div class="endorsed-by">⭐ Endorsed by: Atif Aslam (71% trust)</div><button class="add-to-cart">Add to Cart 🛒</button></div></div>
+                </div></div>
+
+                <!-- Fawad Khan - Gul Ahmad -->
+                <div class="celebrity-section"><h2 class="celebrity-name">🎬 Fawad Khan - Actor (82% Trust - Highest!)</h2>
+                <div class="products-grid">
+                    <div class="product-card" onclick="addToCart('Gul Ahmad Fawad Khan Collection', 12999, 'Fawad Khan')"><div class="product-image">👔✨</div><div class="product-info"><div class="product-brand">Gul Ahmad</div><div class="product-title">Fawad Khan Premium Collection</div><div class="product-price">Rs. 12,999</div><div class="endorsed-by">⭐ Endorsed by: Fawad Khan (82% trust)</div><button class="add-to-cart">Add to Cart 🛒</button></div></div>
+                    <div class="product-card" onclick="addToCart('Gul Ahmad Casual Shirt', 5499, 'Fawad Khan')"><div class="product-image">👕💎</div><div class="product-info"><div class="product-brand">Gul Ahmad</div><div class="product-title">Fawad Khan Casual Shirt</div><div class="product-price">Rs. 5,499</div><div class="endorsed-by">⭐ Endorsed by: Fawad Khan (82% trust)</div><button class="add-to-cart">Add to Cart 🛒</button></div></div>
+                </div></div>
+
+                <!-- Babar Azam - KFC & Haier -->
+                <div class="celebrity-section"><h2 class="celebrity-name">🏏 Babar Azam - Cricketer (77% Trust)</h2>
+                <div class="products-grid">
+                    <div class="product-card" onclick="addToCart('KFC Babar Azam Meal', 1499, 'Babar Azam')"><div class="product-image">🍗🍟</div><div class="product-info"><div class="product-brand">KFC</div><div class="product-title">Babar Azam Special Meal</div><div class="product-price">Rs. 1,499</div><div class="endorsed-by">⭐ Endorsed by: Babar Azam (77% trust)</div><button class="add-to-cart">Add to Cart 🛒</button></div></div>
+                    <div class="product-card" onclick="addToCart('Haier Babar Azam Refrigerator', 89999, 'Babar Azam')"><div class="product-image">🔌❄️</div><div class="product-info"><div class="product-brand">Haier</div><div class="product-title">Babar Azam Edition Refrigerator</div><div class="product-price">Rs. 89,999</div><div class="endorsed-by">⭐ Endorsed by: Babar Azam (77% trust)</div><button class="add-to-cart">Add to Cart 🛒</button></div></div>
+                </div></div>
+
+                <!-- Aima Baig - Bonanza Satrangi -->
+                <div class="celebrity-section"><h2 class="celebrity-name">🎵 Aima Baig - Singer (68% Trust)</h2>
+                <div class="products-grid">
+                    <div class="product-card" onclick="addToCart('Bonanza Satrangi Aima Collection', 10999, 'Aima Baig')"><div class="product-image">👗🌸</div><div class="product-info"><div class="product-brand">Bonanza Satrangi</div><div class="product-title">Aima Baig Luxury Lawn</div><div class="product-price">Rs. 10,999</div><div class="endorsed-by">⭐ Endorsed by: Aima Baig (68% trust)</div><button class="add-to-cart">Add to Cart 🛒</button></div></div>
+                    <div class="product-card" onclick="addToCart('Bonanza Satrangi Festive Dress', 7999, 'Aima Baig')"><div class="product-image">💃✨</div><div class="product-info"><div class="product-brand">Bonanza Satrangi</div><div class="product-title">Aima Baig Festive Collection</div><div class="product-price">Rs. 7,999</div><div class="endorsed-by">⭐ Endorsed by: Aima Baig (68% trust)</div><button class="add-to-cart">Add to Cart 🛒</button></div></div>
+                </div></div>
+
+                <!-- Ayeza Khan - Maria B -->
+                <div class="celebrity-section"><h2 class="celebrity-name">👑 Ayeza Khan - Actress (79% Trust)</h2>
+                <div class="products-grid">
+                    <div class="product-card" onclick="addToCart('Maria B Ayeza Khan Collection', 14999, 'Ayeza Khan')"><div class="product-image">👑✨</div><div class="product-info"><div class="product-brand">Maria B</div><div class="product-title">Ayeza Khan Premium Lawn</div><div class="product-price">Rs. 14,999</div><div class="endorsed-by">⭐ Endorsed by: Ayeza Khan (79% trust)</div><button class="add-to-cart">Add to Cart 🛒</button></div></div>
+                    <div class="product-card" onclick="addToCart('Maria B Embroidered Suit', 18999, 'Ayeza Khan')"><div class="product-image">💎👗</div><div class="product-info"><div class="product-brand">Maria B</div><div class="product-title">Ayeza Khan Signature Suit</div><div class="product-price">Rs. 18,999</div><div class="endorsed-by">⭐ Endorsed by: Ayeza Khan (79% trust)</div><button class="add-to-cart">Add to Cart 🛒</button></div></div>
+                </div></div>
+
+                <!-- Mahira Khan - Lux & Redmi Mobile -->
+                <div class="celebrity-section"><h2 class="celebrity-name">⭐ Mahira Khan - Actress (79% Trust)</h2>
+                <div class="products-grid">
+                    <div class="product-card" onclick="addToCart('Lux Mahira Khan Soap Pack', 299, 'Mahira Khan')"><div class="product-image">🧼✨</div><div class="product-info"><div class="product-brand">Lux</div><div class="product-title">Lux Mahira Khan Edition</div><div class="product-price">Rs. 299</div><div class="endorsed-by">⭐ Endorsed by: Mahira Khan (79% trust)</div><button class="add-to-cart">Add to Cart 🛒</button></div></div>
+                    <div class="product-card" onclick="addToCart('Redmi Note Mahira Edition', 45999, 'Mahira Khan')"><div class="product-image">📱✨</div><div class="product-info"><div class="product-brand">Redmi Mobile</div><div class="product-title">Redmi Note Mahira Edition</div><div class="product-price">Rs. 45,999</div><div class="endorsed-by">⭐ Endorsed by: Mahira Khan (79% trust)</div><button class="add-to-cart">Add to Cart 🛒</button></div></div>
+                </div></div>
+
+                <div class="contact-box"><h3>📞 For Orders & Complaints</h3><div class="contact-email">📧 sania.shami34@gmail.com</div><p>📱 24/7 Customer Support | We respond within 24 hours</p><p>🚚 Free Home Delivery All Over Pakistan | 2-3 Business Days</p><p>💳 Cash on Delivery Available | Easy Returns Policy</p></div>`;
+        }
+        
+        updateAuthUI();
+        renderStore();
+    </script>
+</body>
+</html>
